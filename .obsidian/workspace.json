@@ -1,0 +1,235 @@
+{
+  "main": {
+    "id": "4b495a5f0010ea42",
+    "type": "split",
+    "children": [
+      {
+        "id": "5c38d1994712df7c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1c9bb9ab3228ad69",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Coursera/Tuần 3/Biến đổi tuyến tính.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Biến đổi tuyến tính"
+            }
+          },
+          {
+            "id": "099925578779b9ad",
+            "type": "leaf",
+            "state": {
+              "type": "image",
+              "state": {
+                "file": "Dataset/Pasted image 20261110181758.png"
+              },
+              "icon": "lucide-image",
+              "title": "Pasted image 20261110181758"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "95fd7da19763740e",
+    "type": "split",
+    "children": [
+      {
+        "id": "145e4a333a291617",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d102d66817d7ecc0",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Trình duyệt tệp"
+            }
+          },
+          {
+            "id": "d210a62ae1403378",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Tìm kiếm"
+            }
+          },
+          {
+            "id": "e968fd05f21db677",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Đánh dấu"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "133c056086e400f7",
+    "type": "split",
+    "children": [
+      {
+        "id": "80bf68330c0c177e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8640fe7060cc8604",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Coursera/Tuần 3/Vector.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Liên kết đến"
+            }
+          },
+          {
+            "id": "c8eff0bcd2527352",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Coursera/Tuần 3/Vector.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Liên kết đi ra"
+            }
+          },
+          {
+            "id": "467ee6e76be34f70",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Thẻ"
+            }
+          },
+          {
+            "id": "82cf2896e856a66b",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Tất cả thuộc tính"
+            }
+          },
+          {
+            "id": "3961e7237acc9044",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Coursera/Tuần 3/Vector.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Đề cương"
+            }
+          },
+          {
+            "id": "e1eee3782a08fe90",
+            "type": "leaf",
+            "state": {
+              "type": "grimoire-view",
+              "state": {},
+              "icon": "grimoire",
+              "title": "Grimoire"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Mở bộ chuyển đổi nhanh": false,
+      "graph:Mở xem biểu đồ": false,
+      "canvas:Tạo bảng mới": false,
+      "daily-notes:Mở ghi chú hôm nay": false,
+      "templates:Chèn mẫu": false,
+      "command-palette:Mở khay lệnh": false,
+      "bases:Tạo cơ sở mới": false,
+      "obsidian-excalidraw-plugin:New drawing": false,
+      "grimoire:Open Grimoire": false,
+      "math-plotter:Insert Function Plot": false
+    }
+  },
+  "active": "1c9bb9ab3228ad69",
+  "lastOpenFiles": [
+    "Dataset/Pasted image 20261110182406.png",
+    "Dataset/Pasted image 20261110181758.png",
+    "Pasted image 20261110181749.png",
+    "Coursera/Tuần 3/Biến đổi tuyến tính.md",
+    "Coursera/Tuần 3/Vector.md",
+    "Dataset/Pasted image 20261107033739.png",
+    "Coursera/Tuần 3/Động lực thúc đẩy học máy.md",
+    "Dataset/Excalidraw/Excalidraw/Drawing 2026-10-11 10.32.19.excalidraw.md",
+    "Dataset/Excalidraw/Drawing 2026-11-06 22.44.12.excalidraw.md",
+    "Coursera/Untitled.base",
+    "Coursera/Untitled.canvas",
+    "Dataset/geogebra-export.svg",
+    "Dataset/Excalidraw",
+    "Coursera/Tuần 1/Ma trận.md",
+    "Coursera/11/10/2026.md"
+  ]
+}

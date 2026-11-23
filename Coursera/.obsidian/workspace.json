@@ -1,0 +1,225 @@
+{
+  "main": {
+    "id": "0d706b591c1f3faf",
+    "type": "split",
+    "children": [
+      {
+        "id": "c5bdce0411395bee",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "c407a4400c53110e",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Tuần 1/Ma trận.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Ma trận"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "977edcfa65914fba",
+    "type": "split",
+    "children": [
+      {
+        "id": "a0b50a5aceab872e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "2cf49ef8690c0f24",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "2da4b1ff9e781b73",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "57e28e4a466f79ae",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "47d29736760e50e2",
+    "type": "split",
+    "children": [
+      {
+        "id": "b52d089d3d3c0708",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "537591f7877b9e35",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Tuần 2/Thứ hạng của ma trận.md",
+                "collapseAll": true,
+                "extraContext": true,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "5fc996aae7caa316",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "learn.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "620ec1a87c2cce1c",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "396a43d0bdf0ce31",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "024625ae872263bb",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Excalidraw/Drawing 2026-10-11 10.32.19.excalidraw.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          },
+          {
+            "id": "2224bff34590d4c8",
+            "type": "leaf",
+            "state": {
+              "type": "mermaid-toolbar-view",
+              "state": {},
+              "icon": "trident-custom",
+              "title": "Mermaid Toolbar"
+            }
+          }
+        ],
+        "currentTab": 5
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false,
+      "mermaid-tools:Open Mermaid Toolbar": false,
+      "obsidian-excalidraw-plugin:New drawing": false
+    }
+  },
+  "active": "c407a4400c53110e",
+  "lastOpenFiles": [
+    "Tuần 2/C1W2_UGL_solving_linear_systems_3_variables.md",
+    "Tuần 2/Hệ phương trình.md",
+    "Tuần 2/06bd49d2-51f7-49ef-be78-f38bfd50bf46.jpeg",
+    "Tuần 3/Động lực thúc đẩy học máy.md",
+    "Tuần 3/Vector.md",
+    "Excalidraw/Drawing 2026-10-11 10.32.19.excalidraw.md",
+    "Tuần 2/Thứ hạng của ma trận.md",
+    "Untitled.canvas",
+    "Excalidraw",
+    "Untitled.base",
+    "11/10/2026.md",
+    "11/10",
+    "11",
+    "Tuần 1/Ma trận.md",
+    "Tuần 3",
+    "Tuần 2/Unconfirmed 80273.crdownload",
+    "Tuần 2",
+    "Tuần 1"
+  ]
+}

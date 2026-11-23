@@ -1,0 +1,17 @@
+{
+  "quoteStyle": "english",
+  "smartApostrophes": true,
+  "dashes": true,
+  "ellipsis": true,
+  "arrows": true,
+  "mathSymbols": true,
+  "skipClosingQuote": true,
+  "excludedFolders": "",
+  "customRules": "",
+  "capitalizeSentences": true,
+  "tabOut": true,
+  "wrapSelection": true,
+  "quotesByFolder": "",
+  "useLangProperty": false,
+  "presetPrompted": true
+}
