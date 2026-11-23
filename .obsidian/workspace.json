@@ -214,8 +214,10 @@
       "math-plotter:Insert Function Plot": false
     }
   },
-  "active": "1c9bb9ab3228ad69",
+  "active": "d102d66817d7ecc0",
   "lastOpenFiles": [
+    "Dataset/diabetes_clean.csv",
+    "Datacamp/Regression.ipynb",
     "Dataset/Pasted image 20261110182406.png",
     "Dataset/Pasted image 20261110181758.png",
     "Pasted image 20261110181749.png",
