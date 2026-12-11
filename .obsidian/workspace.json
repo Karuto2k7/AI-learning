@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Coursera/Tuần 3/Biến đổi tuyến tính.md",
+                "file": "Coursera/Tuần 3/Vector.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Biến đổi tuyến tính"
+              "title": "Vector"
             }
           },
           {
@@ -197,8 +197,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200,
-    "collapsed": true
+    "width": 386.4375
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -214,14 +213,15 @@
       "math-plotter:Insert Function Plot": false
     }
   },
-  "active": "d102d66817d7ecc0",
+  "active": "1c9bb9ab3228ad69",
   "lastOpenFiles": [
+    "Coursera/Tuần 3/Biến đổi tuyến tính.md",
+    "Datacamp/K-nearest.ipynb",
     "Dataset/diabetes_clean.csv",
     "Datacamp/Regression.ipynb",
     "Dataset/Pasted image 20261110182406.png",
     "Dataset/Pasted image 20261110181758.png",
     "Pasted image 20261110181749.png",
-    "Coursera/Tuần 3/Biến đổi tuyến tính.md",
     "Coursera/Tuần 3/Vector.md",
     "Dataset/Pasted image 20261107033739.png",
     "Coursera/Tuần 3/Động lực thúc đẩy học máy.md",

@@ -4,8 +4,13 @@
       {
         "tabId": "tab-1793980690625-li3uxub",
         "conversationId": "conv-1793980695965-8mtvoh23b"
+      },
+      {
+        "draftModel": "antigravity:Gemini 3.8 Flash (Medium)",
+        "tabId": "tab-1796221365186-fwcyiv2",
+        "conversationId": null
       }
     ],
-    "activeTabId": "tab-1793980690625-li3uxub"
+    "activeTabId": "tab-1796221365186-fwcyiv2"
   }
 }

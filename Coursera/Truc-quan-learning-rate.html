@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tốc độ học · Từ vector đến một bước học</title>
+<style>
+:root{color-scheme:light;--ink:#19332f;--muted:#536c65;--paper:#f5f4ed;--green:#16735b;--orange:#d47736;--line:#d8e0d6}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:48px 26px 70px}h1{font-size:clamp(32px,5vw,56px);line-height:1.15;letter-spacing:-2px;margin:12px 0 22px}h2{font-size:25px;line-height:1.3}h3{font-size:18px;margin:0 0 8px}p{margin:10px 0 16px}.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:750}.lead{max-width:800px;font-size:20px}.card{background:#fffef9;border:1px solid var(--line);border-radius:18px;padding:24px;margin:20px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.grid .card{margin:0}.muted,small{color:var(--muted)}.formula{font-family:ui-monospace,monospace;background:#edf3ec;padding:16px;border-radius:10px;overflow-wrap:anywhere}.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button,select{font:inherit;border:1px solid #bdcfc3;border-radius:9px;background:#fffef9;color:var(--ink);padding:9px 15px;cursor:pointer}button:hover{background:#e7efe5}button.primary{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.45;cursor:default}button.active{outline:2px solid var(--green);background:#edf3ec}input[type=range]{width:min(400px,100%);accent-color:var(--green)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat{background:#edf3ec;padding:12px;border-radius:10px}.stat strong{display:block;font:700 24px ui-monospace,monospace}.stat span{font-size:13px;color:var(--muted)}svg{display:block;width:100%;height:auto;margin-top:12px}.legend{font-size:13px;color:var(--muted)}.green{color:var(--green)}.orange{color:#a6541e}.note{border-left:4px solid var(--orange);padding:4px 18px;background:#faf0e4}.steps li{margin:10px 0}details{border-top:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:650}.result{min-height:60px;font-size:15px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}a{color:var(--green)}:focus-visible{outline:3px solid var(--orange);outline-offset:3px}@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:28px 16px}.card{padding:18px}.stats{gap:6px}.stat strong{font-size:19px}h1{letter-spacing:-1px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">Phòng thí nghiệm nhỏ / Dựa trên ghi chú Coursera của cậu</div><h1>Học là sửa sai.<br>Tốc độ học là sửa <span class="green">mạnh đến đâu.</span></h1><p class="lead">Cậu đã biết <b>ŷ = w·x + b</b>. Lúc dự đoán, ta biết w và b để tính ŷ. Lúc học, ta biết dữ liệu x và y, rồi sửa w và b để dự đoán bớt sai.</p></header>
+<section class="card"><h2>01 / Bắt đầu bằng một hệ phương trình quen thuộc</h2><div class="grid"><div><p>Cho ba điểm <b>(−1, −2), (0, 0), (1, 2)</b>. Để chỉ tập trung vào một nút chỉnh, ta <b>giữ b = 0</b>, nên mô hình là <b>ŷ = wx</b>.</p><div class="formula">−w = −2<br>0w = 0<br> w = 2</div><p>Cậu nhìn ra ngay <b>w = 2</b>. Nhưng thay vì giải trực tiếp bằng khử Gauss, ta thử tìm w bằng cách <b>đoán → đo sai → sửa → lặp lại</b>. Đó là ý tưởng của gradient descent.</p></div><div><h3>Vậy “sai” được đo thế nào?</h3><p>Ta dùng <b>MSE</b>: lấy sai số mỗi điểm, bình phương, rồi lấy trung bình.</p><div class="formula">L(w) = [(−w + 2)² + 0² + (w − 2)²] / 3<br>= ⅔(w − 2)²</div><p class="muted">L là loss: một điểm số cho mức sai. Loss bằng 0 tại w = 2. Dữ liệu này được chọn thật đơn giản để nhìn rõ cơ chế; dữ liệu thực thường không khớp hoàn hảo như vậy.</p></div></div></section>
+<section class="card"><h2>02 / Tự điều khiển bước học</h2><p><b>Thử theo thứ tự:</b> chọn “Vừa đủ” → bấm “Đi 1 bước” → nhìn chấm trên lòng chảo và đường dự đoán. Sau đó đổi sang “Quá lớn” để thấy sự khác biệt. Mỗi lần đổi α, thí nghiệm bắt đầu lại từ w = −2 để so sánh công bằng.</p><label for="rate"><b>Tốc độ học α = <output id="rateValue">0.30</output></b></label><div class="controls"><input id="rate" type="range" min="0.01" max="1.8" step="0.01" value="0.30"><button data-rate="0.03">Rất nhỏ · 0.03</button><button data-rate="0.30">Vừa đủ · 0.30</button><button data-rate="1.20">Qua đích rồi quay lại · 1.20</button><button data-rate="1.65">Quá lớn · 1.65</button></div><div class="controls" style="margin-top:16px"><button id="step" class="primary">Đi 1 bước</button><button id="play">Tự chạy</button><button id="reset">Về ban đầu</button></div><div class="stats" aria-live="polite"><div class="stat"><span>Số bước đã sửa w</span><strong id="iteration">0</strong></div><div class="stat"><span>w hiện tại</span><strong id="weight">−2</strong></div><div class="stat"><span>Loss hiện tại</span><strong id="loss">10.6667</strong></div></div><div id="status" class="result" aria-live="polite"></div><div class="grid"><div><h3>A. Vị trí của w trên “lòng chảo sai số”</h3><p class="legend">Ngang: giá trị w · Dọc: loss L(w). Chấm xanh là hiện tại; cam là bước tiếp theo. Đây <b>không phải</b> đồ thị dữ liệu x, y.</p><svg id="bowl" viewBox="0 0 500 310" role="img" aria-label="Đồ thị loss theo w, hiển thị các bước cập nhật"></svg></div><div><h3>B. Đường dự đoán ứng với w đó</h3><p class="legend">Ngang: x · Dọc: y. Chấm đen là dữ liệu; nét đứt là y = 2x; đường xanh là ŷ = wx. Đoạn cam là sai số dự đoán.</p><svg id="fit" viewBox="0 0 500 310" role="img" aria-label="Dữ liệu và đường hồi quy hiện tại"></svg></div></div><h3>Máy tính thật sự làm gì ở bước tiếp theo?</h3><div class="formula" id="calculation"></div><p class="muted">Gradient là độ dốc của <b>loss theo w</b>, không phải độ dốc w của đường ŷ = wx. Chưa học đạo hàm cũng được: tạm hiểu gradient báo “tăng w thì loss tăng hay giảm, và mạnh đến đâu”.</p><details><summary>Vì sao gradient ở đây là ⁴⁄₃(w − 2)?</summary><p>Loss là L(w) = ⅔(w − 2)². Lấy đạo hàm theo w được g = ⁴⁄₃(w − 2). Bên trái w = 2, g âm nên trừ αg sẽ làm w tăng; bên phải, g dương nên w giảm. Ngay đáy, g = 0 nên không còn bước sửa.</p></details></section>
+<section class="card"><h2>03 / Cùng 20 bước, khác α thì sao?</h2><p>Đồ thị dưới độc lập với nút điều khiển phía trên: mọi đường đều bắt đầu tại w = −2, dùng cùng dữ liệu và cùng công thức gradient.</p><svg id="comparison" viewBox="0 0 1000 280" role="img" aria-label="So sánh loss của bốn tốc độ học qua 20 bước"></svg><p class="legend">Trục dọc dùng log₁₀(1 + loss) để nhìn được cả đường giảm và đường tăng rất lớn. Đi xuống vẫn là bớt sai, nhưng khoảng cách dọc không tuyến tính theo loss.</p><div id="compareTable"></div><div class="note"><p><b>Qua đích chưa chắc là hỏng.</b> Với ví dụ này, α = 1.20 khiến w nhảy qua lại nhưng ngày càng gần 2. α = 1.65 khiến mỗi lần nhảy lại xa hơn. Đừng kết luận “loss cứ tăng là máy đang học nhanh”.</p></div></section>
+<section class="card"><h2>04 / Nối với phần vector cậu đã học</h2><p>Trong ghi chú <b>Vector → Phép nhân</b>, cậu đã gặp việc nhân một vector với một số. Khi học cả w và b, ta gom hai tham số thành một vector và cập nhật:</p><div class="formula">θ = (w, b)<br>θ_mới = θ_cũ − α × ∇L(θ_cũ)</div><ul class="steps"><li><b>∇L (gradient):</b> vector chỉ hướng loss tăng nhanh nhất tại vị trí hiện tại.</li><li><b>Dấu trừ:</b> chọn hướng ngược lại để đi xuống, với bước đủ nhỏ.</li><li><b>α (learning rate):</b> số nhân để co hoặc giãn vector cập nhật. Độ dài bước sửa là <b>α × ‖∇L‖</b>, không phải luôn luôn bằng α.</li></ul><p>Ví dụ nếu gradient là (−4, 2) và α = 0.1 thì vector sửa là −0.1 × (−4, 2) = <b>(0.4, −0.2)</b>: tăng w thêm 0.4, giảm b đi 0.2. Chỉ là nhân vô hướng rồi cộng vector!</p><div class="note"><p><b>Learning rate không phải tốc độ máy chạy.</b> Trong mô phỏng, “Tự chạy” luôn chờ cùng một khoảng thời gian giữa các bước. Đổi α chỉ đổi mức sửa tham số, không đổi thời gian chờ đó.</p></div></section>
+<section class="card"><h2>05 / Ba câu tự kiểm tra</h2><details><summary>1. w = −2, gradient = −5.3333, α = 0.3. w tăng hay giảm?</summary><p><b>Tăng.</b> w_mới = −2 − 0.3 × (−5.3333) ≈ −0.4. Trừ một số âm là cộng. Loss giảm từ khoảng 10.6667 còn 3.84.</p></details><details><summary>2. Giữ α cố định thì mỗi bước có dài bằng nhau không?</summary><p><b>Không.</b> Bước sửa = −α × gradient. Trong lòng chảo này, càng gần đáy thì gradient càng nhỏ, nên bước sửa cũng nhỏ lại, dù α không đổi.</p></details><details><summary>3. Có phải α = 0.3 luôn tốt cho mọi bài toán?</summary><p><b>Không.</b> Chỉ tốt trong ví dụ này. Độ cong của loss, thang đo đặc trưng và cách định nghĩa loss đều ảnh hưởng đến α phù hợp. Riêng ở đây, w_mới − 2 = (1 − 4α/3)(w_cũ − 2), nên hội tụ từ điểm bắt đầu này khi 0 &lt; α &lt; 1.5. Tại α = 1.5, w dao động mãi giữa −2 và 6; lớn hơn thì xa dần. Đây không phải ngưỡng chung cho học máy.</p></details></section>
+<footer><p><b>Chốt lại:</b> gradient cho tín hiệu sửa; learning rate quyết định mức nhân vào tín hiệu ấy. Nhỏ quá → chậm. Lớn quá → có thể nhảy quá xa, dao động hoặc phân kỳ.</p><p class="muted">Trong ví dụ này: w là <b>parameter</b> được học; α là <b>hyperparameter</b> do cậu chọn. Mỗi bước dùng cả 3 điểm (full batch), nên một bước cũng là một epoch ở riêng thí nghiệm này.</p><small>Nối từ ghi chú “Hệ phương trình”, “Vector”, “Động lực thúc đẩy học máy” trong Coursera/. Tham khảo: <a href="https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters?hl=vi" target="_blank" rel="noopener">Google ML Crash Course · Hyperparameters</a>. Trang chạy ngoại tuyến, không tải thư viện hay gửi dữ liệu.</small></footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const loss = w => 2 / 3 * (w - 2) ** 2;
+const gradient = w => 4 / 3 * (w - 2);
+const update = (w, alpha) => w - alpha * gradient(w);
+const fmt = n => Math.abs(n) >= 100000 ? n.toExponential(3) : n.toFixed(4).replace(/\.?0+$/, '') || '0';
+const colors = ['#7081aa', '#16735b', '#ba7b19', '#c04d52'];
+const rates = [0.03, 0.30, 1.20, 1.65];
+let alpha = 0.30, history = [-2], timer = null;
+const line = (x1,y1,x2,y2,color,width=1,dash='') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
+const text = (x,y,s,color='#536c65',anchor='middle') => `<text x="${x}" y="${y}" fill="${color}" text-anchor="${anchor}" font-size="12" font-family="system-ui">${s}</text>`;
+const dot = (x,y,color,r=5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}" stroke="#fffef9" stroke-width="2"/>`;
+const path = (points,color,width=2,dash='') => `<polyline points="${points.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${color}" stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Tự chạy';}
+function reset(){stop();history=[-2];render();}
+function step(){const w=history.at(-1);if(history.length>60||loss(w)<1e-10||Math.abs(w)>10000){stop();return;}history.push(update(w,alpha));render();}
+function render(){
+ const w=history.at(-1),g=gradient(w),next=update(w,alpha),n=history.length-1;
+ $('rateValue').textContent=alpha.toFixed(2);$('iteration').textContent=n;$('weight').textContent=fmt(w);$('loss').textContent=fmt(loss(w));
+ document.querySelectorAll('[data-rate]').forEach(b=>b.classList.toggle('active',Number(b.dataset.rate)===alpha));
+ const done=loss(w)<1e-10||n>=60||Math.abs(w)>10000;
+ $('step').disabled=done;$('play').disabled=done;if(done)stop();
+ $('status').textContent=loss(w)<1e-10?'Đã rất gần đáy: loss < 10⁻¹⁰. Dừng mô phỏng tại đây.':Math.abs(w)>10000?'Dừng để giữ đồ thị dễ đọc: |w| đã vượt 10.000. Mô hình đang phân kỳ, không phải đã học xong.':n>=60?'Đã chạy 60 bước. Xem loss và khoảng cách tới w = 2 để đánh giá.':n===0?'Đang ở w = −2. Bấm “Đi 1 bước” để sửa lần đầu.':`Bước ${n}: loss ${loss(w)<loss(history.at(-2))?'giảm':'tăng hoặc không đổi'} từ ${fmt(loss(history.at(-2)))} → ${fmt(loss(w))}. ${w>2?'Đang bên phải':'Đang bên trái'} nghiệm w = 2.`;
+ $('calculation').textContent=`Gradient g = ⁴⁄₃ × (${fmt(w)} − 2) = ${fmt(g)}\nBước sửa Δw = −α × g = −${alpha.toFixed(2)} × (${fmt(g)}) = ${fmt(-alpha*g)}\nw_mới = ${fmt(w)} + (${fmt(-alpha*g)}) = ${fmt(next)}`;
+ $('calculation').style.whiteSpace='pre-line';
+ const visible=history.slice(-10),extent=Math.max(5,...visible.map(v=>Math.abs(v-2)),Math.abs(next-2))*1.15;
+ const xmin=2-extent,xmax=2+extent,ymax=2/3*extent**2;
+ const X=v=>48+(v-xmin)/(xmax-xmin)*420,Y=v=>263-v/ymax*230;
+ let bowl='';for(let k=0;k<=4;k++){let v=ymax*k/4;bowl+=line(48,Y(v),468,Y(v),'#e0e6dd')+text(42,Y(v)+4,fmt(v),'#536c65','end');}
+ bowl+=line(48,263,468,263,'#899c91')+path(Array.from({length:151},(_,i)=>{const v=xmin+i/150*(xmax-xmin);return[X(v),Y(loss(v))];}),'#9aafa1',2);
+ bowl+=path(visible.map(v=>[X(v),Y(loss(v))]),'#16735b',1.5);
+ visible.slice(0,-1).forEach(v=>bowl+=dot(X(v),Y(loss(v)),'#a7c2b4',3));
+ bowl+=line(X(w),Y(loss(w)),X(next),Y(loss(next)),'#d47736',2,'5 4')+dot(X(next),Y(loss(next)),'#d47736',5)+dot(X(w),Y(loss(w)),'#16735b',7)+text(X(2),282,'2 · minimum')+text(468,303,'w')+text(48,18,'L(w)',' #536c65','start')+text(468,18,'Tự đổi thang đo','#536c65','end');
+ [xmin,xmax].forEach(v=>bowl+=text(X(v),282,fmt(v)));$('bowl').innerHTML=bowl;
+ const yr=Math.max(3,Math.abs(w)*1.15), fx=v=>250+v*170, fy=v=>150-v/yr*115;
+ let fit=line(48,fy(0),468,fy(0),'#c0cfc3')+line(fx(0),25,fx(0),265,'#c0cfc3');
+ [-1,0,1].forEach(x=>{fit+=line(fx(x),fy(w*x),fx(x),fy(2*x),'#d47736',2)+text(fx(x),285,x);});
+ fit+=line(fx(-1.2),fy(-2.4),fx(1.2),fy(2.4),'#899c91',2,'5 4')+line(fx(-1.1),fy(-1.1*w),fx(1.1),fy(1.1*w),'#16735b',3);
+ [-1,0,1].forEach(x=>fit+=dot(fx(x),fy(2*x),'#19332f'));
+ fit+=text(470,304,'x')+text(48,18,'y',' #536c65','start')+text(468,18,`ŷ = ${fmt(w)}x`,'#16735b','end')+text(42,fy(2)+4,'2','#536c65','end')+text(42,fy(-2)+4,'−2','#536c65','end');$('fit').innerHTML=fit;
+}
+function compare(){
+ const series=rates.map(a=>{let w=-2;const values=[loss(w)];for(let i=0;i<20;i++){w=update(w,a);values.push(loss(w));}return{values,w};});
+ const max=Math.max(...series.flatMap(s=>s.values.map(v=>Math.log10(1+v))));
+ const X=i=>65+i/20*900,Y=v=>230-Math.log10(1+v)/max*190;
+ let svg='';for(let k=0;k<=4;k++){const v=max*k/4,y=230-k/4*190;svg+=line(65,y,965,y,'#d8e0d6')+text(55,y+4,v.toFixed(1),'#536c65','end');}
+ for(let i=0;i<=20;i+=5)svg+=text(X(i),250,i);
+ svg+=text(65,18,'log₁₀(1 + loss)','#536c65','start')+text(965,274,'Bước cập nhật','#536c65','end');
+ series.forEach((s,i)=>svg+=path(s.values.map((v,j)=>[X(j),Y(v)]),colors[i],2.5));$('comparison').innerHTML=svg;
+ $('compareTable').innerHTML='<table><thead><tr><th>α</th><th>w sau 20 bước</th><th>Loss sau 20 bước</th><th>Điều đang xảy ra</th></tr></thead><tbody>'+series.map((s,i)=>`<tr><td style="color:${colors[i]}"><b>● ${rates[i].toFixed(2)}</b></td><td>${fmt(s.w)}</td><td>${fmt(s.values[20])}</td><td>${['Tiến chậm','Nhanh về gần 2','Nhảy qua lại, vẫn gần dần','Nhảy qua lại, xa dần'][i]}</td></tr>`).join('')+'</tbody></table>';
+}
+$('rate').addEventListener('input',e=>{alpha=Number(e.target.value);reset();});
+document.querySelectorAll('[data-rate]').forEach(b=>b.addEventListener('click',()=>{alpha=Number(b.dataset.rate);$('rate').value=alpha;reset();}));
+$('step').addEventListener('click',step);$('reset').addEventListener('click',reset);$('play').addEventListener('click',()=>{if(timer){stop();return;}timer=setInterval(step,650);$('play').textContent='Tạm dừng';});
+compare();render();
+</script>
+</body>
+</html>
